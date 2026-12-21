@@ -29,6 +29,27 @@
     }
     .app { max-width: 680px; margin: 0 auto; }
 
+    /* Auth Gate */
+    .auth-wrap {
+      max-width: 440px;
+      margin: 28px auto;
+      background: #fff;
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 14px 32px rgba(11, 57, 84, 0.14);
+    }
+    .auth-head {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .auth-head h1 { margin: 0 0 4px; font-size: 1.35rem; color: var(--gold-bright); }
+    .auth-head p { margin: 0; font-size: 0.8rem; opacity: 0.9; }
+
     .top-banner {
       background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
       color: #fff;
@@ -91,104 +112,54 @@
       border: 1.5px solid #dec995;
       border-radius: 20px;
       padding: 18px 12px 15px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 8px;
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
+      cursor: pointer; position: relative; overflow: hidden;
       box-shadow: 0 8px 18px rgba(11, 57, 84, 0.08);
       transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
     .person-card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0; height: 4px;
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
       background: linear-gradient(90deg, var(--gold), var(--gold-bright), var(--gold));
     }
-    .person-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px rgba(11, 57, 84, 0.15);
-      border-color: var(--gold);
-    }
+    .person-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(11, 57, 84, 0.15); border-color: var(--gold); }
     .person-card.head {
       background: linear-gradient(145deg, var(--navy) 0%, #105569 100%);
-      border: 2px solid var(--gold-bright);
-      color: #fff;
+      border: 2px solid var(--gold-bright); color: #fff;
       box-shadow: 0 10px 26px rgba(11, 57, 84, 0.28);
     }
     .person-card.head .person-name { color: #fff8e2; }
     .person-card.head .meta-mini { color: #d6e9ef; }
-    .person-card.head .role-pill {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: var(--navy);
-    }
+    .person-card.head .role-pill { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: var(--navy); }
 
-    /* Strong Gold & Teal Heritage Group Cards */
     .person-card.group-card {
       background: linear-gradient(160deg, #e8f2f5 0%, #fffdf7 58%, #f7edd2 100%);
-      border: 1.5px solid #c7a654;
-      box-shadow: 0 8px 20px rgba(11, 57, 84, 0.11);
+      border: 1.5px solid #c7a654; box-shadow: 0 8px 20px rgba(11, 57, 84, 0.11);
     }
-    .person-card.group-card::before {
-      background: linear-gradient(90deg, var(--teal), var(--gold-bright), var(--navy));
-      height: 4px;
-    }
-    .person-card.group-card:hover {
-      border-color: var(--gold-bright);
-      box-shadow: 0 12px 26px rgba(15, 76, 92, 0.18);
-    }
+    .person-card.group-card::before { background: linear-gradient(90deg, var(--teal), var(--gold-bright), var(--navy)); height: 4px; }
 
     .avatar {
       width: 78px; height: 78px; border-radius: 50%; object-fit: cover;
-      background: linear-gradient(145deg, var(--navy), var(--teal));
-      color: var(--gold-bright);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 1.2rem;
-      border: 3px solid var(--gold);
-      box-shadow: 0 6px 14px rgba(11, 57, 84, 0.18);
+      background: linear-gradient(145deg, var(--navy), var(--teal)); color: var(--gold-bright);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem;
+      border: 3px solid var(--gold); box-shadow: 0 6px 14px rgba(11, 57, 84, 0.18);
     }
     .person-card.head .avatar { border-color: var(--gold-bright); background: rgba(255,255,255,0.14); color: #fff; }
-    .person-card.group-card .avatar {
-      background: linear-gradient(145deg, var(--teal) 0%, var(--navy) 100%);
-      color: var(--gold-bright);
-      border: 2.5px solid var(--gold);
-      box-shadow: 0 5px 12px rgba(11, 57, 84, 0.2);
-    }
+    .person-card.group-card .avatar { background: linear-gradient(145deg, var(--teal) 0%, var(--navy) 100%); color: var(--gold-bright); border: 2.5px solid var(--gold); }
 
     .avatar-strip { display: flex; justify-content: center; margin-top: 2px; }
-    .avatar-strip img,
-    .avatar-strip .mini-av {
+    .avatar-strip img, .avatar-strip .mini-av {
       width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
       border: 2.5px solid var(--gold); margin-left: -10px;
-      background: linear-gradient(145deg, var(--teal), var(--navy));
-      color: var(--gold-bright);
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 0.72rem; font-weight: 800;
-      box-shadow: 0 3px 8px rgba(11, 57, 84, 0.16);
+      background: linear-gradient(145deg, var(--teal), var(--navy)); color: var(--gold-bright);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800;
     }
-    .avatar-strip img:first-child,
-    .avatar-strip .mini-av:first-child { margin-left: 0; }
+    .avatar-strip img:first-child, .avatar-strip .mini-av:first-child { margin-left: 0; }
 
     .person-name { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 1.03rem; color: var(--navy); }
-    .role-pill {
-      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.7px;
-      padding: 4px 11px; border-radius: 999px;
-      background: #efe3c2; color: #7a560b;
-    }
-    .person-card.group-card .role-pill {
-      background: linear-gradient(135deg, #f3e4b8 0%, #e1f0f4 100%);
-      color: var(--navy);
-      border: 1px solid rgba(201, 154, 46, 0.55);
-    }
+    .role-pill { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.7px; padding: 4px 11px; border-radius: 999px; background: #efe3c2; color: #7a560b; }
+    .person-card.group-card .role-pill { background: linear-gradient(135deg, #f3e4b8 0%, #e1f0f4 100%); color: var(--navy); border: 1px solid rgba(201, 154, 46, 0.55); }
     .meta-mini { font-size: 0.74rem; color: var(--muted); }
-    .section-title {
-      font-size: 0.76rem; font-weight: 800; color: var(--navy);
-      letter-spacing: 1px; text-transform: uppercase;
-      margin: 20px 0 10px; text-align: center;
-    }
+    .section-title { font-size: 0.76rem; font-weight: 800; color: var(--navy); letter-spacing: 1px; text-transform: uppercase; margin: 20px 0 10px; text-align: center; }
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(11, 23, 35, 0.68); display: none; align-items: center; justify-content: center; padding: 10px; z-index: 50; }
     .modal-backdrop.open { display: flex; }
@@ -196,7 +167,13 @@
     .modal h2 { margin: 0 0 10px; font-size: 1.12rem; color: var(--teal); }
     .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
 
-    .album-frame { width: 100%; max-width: 520px; aspect-ratio: 3 / 4; margin: 0 auto 14px; background: radial-gradient(circle at top, #fff9e6 0%, var(--parchment) 72%, #eedca9 100%); border: 4px solid var(--gold); border-radius: 16px; padding: 12px 10px 0; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; box-shadow: 0 10px 28px rgba(11, 57, 84, 0.18); overflow: hidden; }
+    .album-frame {
+      width: 100%; max-width: 520px; aspect-ratio: 3 / 4; margin: 0 auto 14px;
+      background: radial-gradient(circle at top, #fff9e6 0%, var(--parchment) 72%, #eedca9 100%);
+      border: 4px solid var(--gold); border-radius: 16px; padding: 12px 10px 0;
+      display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+      text-align: center; box-shadow: 0 10px 28px rgba(11, 57, 84, 0.18); overflow: hidden;
+    }
     .album-header-ribbon { background: linear-gradient(180deg, #0d4563 0%, var(--navy) 100%); border: 2px solid var(--gold-bright); border-radius: 14px; padding: 6px 14px; width: 94%; }
     .album-title { font-family: Georgia, serif; color: var(--gold-bright); font-size: 1.28rem; font-weight: 700; line-height: 1.1; }
     .album-sub-id { color: #fff3cc; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.8px; }
@@ -244,34 +221,83 @@
     .tag-right { font-size: 0.76rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
     .empty-box { border: 1.5px dashed var(--line); border-radius: 12px; padding: 12px; text-align: center; color: var(--muted); font-size: 0.85rem; }
     .modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 14px; }
+    .hint-msg { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
 
+    /* Clean 3:4 Print / PDF Isolation (removes Avatar Display Control & controls) */
     @media print {
-      body { background: #fff; padding: 0; }
-      .banner-actions, .sync-bar, .no-print { display: none !important; }
+      @page { size: A4 portrait; margin: 8mm; }
+      body { background: #fff !important; padding: 0 !important; margin: 0 !important; }
+      body * { visibility: hidden !important; }
+      #albumModalBackdrop.open,
+      #albumModalBackdrop.open #albumPoster,
+      #albumModalBackdrop.open #albumPoster * {
+        visibility: visible !important;
+      }
+      #albumModalBackdrop.open {
+        position: static !important;
+        display: block !important;
+        background: #fff !important;
+        padding: 0 !important;
+      }
+      #albumModalBackdrop.open #albumPoster {
+        position: relative !important;
+        width: 100% !important;
+        max-width: 190mm !important;
+        aspect-ratio: 3 / 4 !important;
+        margin: 0 auto !important;
+        box-shadow: none !important;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="app">
+  <!-- Phone + PIN Login Gate -->
+  <div class="auth-wrap" id="authScreen">
+    <div class="auth-head">
+      <h1>MeriPehchan [MyIdentity]</h1>
+      <p>Sign in with Phone Number &amp; PIN to create or open your family space</p>
+    </div>
+    <div class="field">
+      <label>Phone Number</label>
+      <input type="tel" id="authPhone" placeholder="+966 5X XXX XXXX" autocomplete="tel" />
+    </div>
+    <div class="field">
+      <label>4–6 Digit PIN</label>
+      <input type="password" id="authPin" placeholder="Enter PIN" inputmode="numeric" maxlength="6" />
+    </div>
+    <div class="field">
+      <label>Invite Code (Optional — for new relative account)</label>
+      <input type="text" id="authInviteCode" placeholder="e.g. MP-P1-F-ISMAIL-XXXX" />
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+      <button class="btn-teal" style="flex:1;" onclick="handleAuthSubmit('login')">Login</button>
+      <button class="btn-gold" style="flex:1;" onclick="handleAuthSubmit('register')">Create New MyIdentity</button>
+    </div>
+    <div class="hint-msg" id="authStatus">New invite code users can tap "Create New MyIdentity" to link to their invited branch.</div>
+  </div>
+
+  <!-- Main App -->
+  <div class="app" id="mainApp" style="display:none;">
     <div class="top-banner">
       <h1>MeriPehchan [MyIdentity]</h1>
       <p>Paternal Branch: Father's Side • Maternal Branch: Mother's Side • 3:4 Heritage Album</p>
       <div class="banner-actions">
         <button class="btn-gold" onclick="openAlbumModal()">Share MyFamily (3:4 Album)</button>
         <button class="btn-share" onclick="openInviteModal()">Invite Family</button>
-        <button class="btn-light" onclick="window.print()">Print A4</button>
+        <button class="btn-light" onclick="printCleanAlbum()">Print / PDF Album</button>
         <button class="btn-reset" onclick="resetAll()">Reset</button>
       </div>
     </div>
 
-    <div class="sync-bar no-print">
+    <div class="sync-bar">
       <div>
-        Family ID: <strong id="familyIdLabel">myidentity-root</strong>
-        <span class="sync-pill" id="syncStatusPill">Cloud Sync Ready</span>
+        Account: <strong id="activeUserLabel">-</strong> • Family ID: <strong id="familyIdLabel">-</strong>
+        <span class="sync-pill" id="syncStatusPill">Cloud Ready</span>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button class="btn-chip btn-sm" onclick="switchFamilySpace()">Switch / Join Family ID</button>
+        <button class="btn-chip btn-sm" onclick="switchFamilySpace()">Switch Family ID</button>
         <button class="btn-teal btn-sm" onclick="syncNow()">Sync Now</button>
+        <button class="btn-reset btn-sm" onclick="logoutUser()">Logout</button>
       </div>
     </div>
 
@@ -301,12 +327,14 @@
     </div>
   </div>
 
+  <!-- 3:4 Share MyFamily Album Modal -->
   <div class="modal-backdrop" id="albumModalBackdrop">
     <div class="modal" onclick="event.stopPropagation()">
       <div class="modal-top">
         <h2 style="margin:0;">Share MyFamily — 3:4 Album</h2>
         <button class="btn-chip btn-sm" onclick="closeAlbumModal()">Close</button>
       </div>
+
       <div class="album-frame" id="albumPoster">
         <div class="album-header-ribbon">
           <div class="album-title">MeriPehchan</div>
@@ -329,17 +357,20 @@
           <div class="album-skyline">MERIPEHCHAN HERITAGE ALBUM</div>
         </div>
       </div>
+
       <div class="toggle-list">
         <div class="sub-panel-title" style="margin-bottom:6px;">Avatar Display Control (Tick = Show Avatar Only)</div>
         <div id="albumPrivacyControls"></div>
       </div>
+
       <div class="modal-actions">
-        <button class="btn-light btn-sm" style="border:1px solid var(--line);" onclick="window.print()">Print Album</button>
+        <button class="btn-light btn-sm" style="border:1px solid var(--line);" onclick="printCleanAlbum()">Print / Save PDF (Clean)</button>
         <button class="btn-share btn-sm" onclick="shareAlbumWhatsApp()">Share on WhatsApp</button>
       </div>
     </div>
   </div>
 
+  <!-- Invite Family Modal -->
   <div class="modal-backdrop" id="inviteModalBackdrop">
     <div class="modal" onclick="event.stopPropagation()">
       <h2>Invite Family (Connected Code)</h2>
@@ -373,7 +404,7 @@
             <option value="Other Relative">Other Relative</option>
           </select>
         </div>
-        <div class="invite-code-box" id="generatedInviteCode">MP-P1-F-ISMAIL-XXXX</div>
+        <div class="invite-code-box" id="generatedInviteCode">MP-P1-F-ROOT-XXXX</div>
         <button type="button" class="btn-chip btn-sm" style="width:100%;" onclick="generateAndSaveInvite()">Generate &amp; Save Cloud Invite Code</button>
       </div>
       <div class="sub-panel">
@@ -397,6 +428,7 @@
     </div>
   </div>
 
+  <!-- Group List Modal -->
   <div class="modal-backdrop" id="groupModalBackdrop">
     <div class="modal" onclick="event.stopPropagation()">
       <div class="modal-top">
@@ -410,6 +442,7 @@
     </div>
   </div>
 
+  <!-- Edit Core / Member Modal -->
   <div class="modal-backdrop" id="editModalBackdrop">
     <div class="modal" onclick="event.stopPropagation()">
       <h2 id="editModalTitle">Edit Profile</h2>
@@ -487,9 +520,10 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    const STORAGE_PREFIX = "meripehchan_fs_v1_";
-    const FAMILY_ID_KEY = "meripehchan_active_family_id";
-    let currentFamilyId = localStorage.getItem(FAMILY_ID_KEY) || "myidentity-root";
+    const STORAGE_PREFIX = "meripehchan_fs_v2_";
+    const SESSION_KEY = "meripehchan_session_v2";
+    let activeSession = null;
+    let currentFamilyId = "";
     let unsubscribeSnapshot = null;
 
     const FEMALE_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(
@@ -509,71 +543,147 @@
       </svg>`
     );
 
-    const defaultState = () => ({
+    const emptyState = (linkedRoot = null) => ({
       core: {
-        mother: { name: "Zaibun Unnisa", role: "Mother", gender: "F", dob: "", village: "", photo: "", showAvatarOnly: true, ancestors: [] },
-        father: { name: "Mohamed Ismail", role: "Father", gender: "M", dob: "", village: "", photo: "", showAvatarOnly: false, ancestors: [] },
-        wife:   { name: "Sabreen Taj", role: "Wife", gender: "F", dob: "", village: "", photo: "", showAvatarOnly: true, ancestors: [] },
-        head:   { name: "Mohamed Azgar", role: "Head of Family", gender: "M", dob: "", village: "", photo: "", showAvatarOnly: false, ancestors: [] }
+        mother: { name: "", role: "Mother", gender: "F", dob: "", village: "", photo: "", showAvatarOnly: true, ancestors: [] },
+        father: { name: linkedRoot?.rootName || "", role: "Father", gender: "M", dob: "", village: "", photo: "", showAvatarOnly: false, ancestors: [] },
+        wife:   { name: "", role: "Wife", gender: "F", dob: "", village: "", photo: "", showAvatarOnly: true, ancestors: [] },
+        head:   { name: "", role: "Head of Family", gender: "M", dob: "", village: "", photo: "", showAvatarOnly: false, ancestors: [] }
       },
       members: [],
-      rootAnchor: "father",
-      rootGrandfatherName: "",
+      linkedInvite: linkedRoot || null,
+      rootAnchor: linkedRoot?.rootAnchor || "father",
+      rootGrandfatherName: linkedRoot?.rootAnchor === "grandfather" ? (linkedRoot?.rootName || "") : "",
       lastInviteCode: ""
     });
 
-    let state = loadLocalState(currentFamilyId);
+    let state = emptyState();
     let activeGroupKind = null, activeEdit = null, tempPhoto = "", tempAncestors = [], tempKids = [];
 
-    function setSyncPill(text) {
-      const el = document.getElementById("syncStatusPill");
-      if (el) el.textContent = text;
+    function normalizePhone(raw) { return String(raw || "").replace(/[^0-9]/g, ""); }
+    async function hashPin(phoneKey, pin) {
+      const data = new TextEncoder().encode(`${phoneKey}:${pin}`);
+      const buf = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
     }
+    function setAuthStatus(msg) { document.getElementById("authStatus").textContent = msg; }
+    function setSyncPill(text) { const el = document.getElementById("syncStatusPill"); if (el) el.textContent = text; }
+
+    function showApp() {
+      document.getElementById("authScreen").style.display = "none";
+      document.getElementById("mainApp").style.display = "block";
+      document.getElementById("activeUserLabel").textContent = activeSession.phone;
+      document.getElementById("familyIdLabel").textContent = currentFamilyId;
+    }
+    function showAuth() {
+      if (unsubscribeSnapshot) unsubscribeSnapshot();
+      document.getElementById("mainApp").style.display = "none";
+      document.getElementById("authScreen").style.display = "block";
+    }
+
+    window.handleAuthSubmit = async (mode) => {
+      const rawPhone = document.getElementById("authPhone").value.trim();
+      const pin = document.getElementById("authPin").value.trim();
+      const inviteCode = document.getElementById("authInviteCode").value.trim().toUpperCase();
+      const phoneKey = normalizePhone(rawPhone);
+      if (phoneKey.length < 7) return setAuthStatus("Enter a valid phone number.");
+      if (pin.length < 4) return setAuthStatus("Enter a 4 to 6 digit PIN.");
+
+      setAuthStatus("Checking credentials...");
+      const pinHash = await hashPin(phoneKey, pin);
+      const userRef = doc(db, "users", phoneKey);
+
+      try {
+        const snap = await getDoc(userRef);
+        if (mode === "login") {
+          if (!snap.exists()) return setAuthStatus("Account not found. Tap Create New MyIdentity.");
+          if (snap.data().pinHash !== pinHash) return setAuthStatus("Invalid PIN.");
+          activeSession = { phone: rawPhone, phoneKey, familyId: snap.data().familyId };
+          currentFamilyId = activeSession.familyId;
+        } else {
+          if (snap.exists()) return setAuthStatus("Phone number already registered. Tap Login.");
+          let inviteMeta = null;
+          if (inviteCode) {
+            const invSnap = await getDoc(doc(db, "invites", inviteCode));
+            if (!invSnap.exists()) return setAuthStatus("Invite code not found.");
+            inviteMeta = { code: inviteCode, ...invSnap.data() };
+          }
+          currentFamilyId = `fam_${phoneKey}_${Date.now().toString(36)}`;
+          await setDoc(userRef, {
+            phone: rawPhone,
+            pinHash,
+            familyId: currentFamilyId,
+            invitedByCode: inviteCode || "",
+            createdAt: Date.now()
+          });
+          state = emptyState(inviteMeta);
+          await persistState(true);
+          activeSession = { phone: rawPhone, phoneKey, familyId: currentFamilyId };
+        }
+        localStorage.setItem(SESSION_KEY, JSON.stringify(activeSession));
+        showApp();
+        bindFamilyListener(currentFamilyId);
+      } catch (err) {
+        console.error(err);
+        setAuthStatus("Unable to reach Firestore. Check network/rules.");
+      }
+    };
+
+    window.logoutUser = () => {
+      localStorage.removeItem(SESSION_KEY);
+      activeSession = null;
+      currentFamilyId = "";
+      showAuth();
+    };
 
     function loadLocalState(famId) {
       try {
         const raw = localStorage.getItem(STORAGE_PREFIX + famId);
-        if (!raw) return defaultState();
+        if (!raw) return emptyState();
         const parsed = JSON.parse(raw);
-        const base = defaultState();
+        const base = emptyState();
         ["mother", "father", "wife", "head"].forEach(k => {
           base.core[k] = Object.assign(base.core[k], (parsed.core && parsed.core[k]) || {});
           if (!Array.isArray(base.core[k].ancestors)) base.core[k].ancestors = [];
         });
         base.members = Array.isArray(parsed.members) ? parsed.members : [];
+        base.linkedInvite = parsed.linkedInvite || null;
         base.rootAnchor = parsed.rootAnchor || "father";
         base.rootGrandfatherName = parsed.rootGrandfatherName || "";
         base.lastInviteCode = parsed.lastInviteCode || "";
         return base;
-      } catch { return defaultState(); }
+      } catch { return emptyState(); }
     }
 
     async function persistState(pushCloud = true) {
+      if (!currentFamilyId) return;
       localStorage.setItem(STORAGE_PREFIX + currentFamilyId, JSON.stringify(state));
       if (!pushCloud) return;
       try {
         setSyncPill("Syncing...");
         await setDoc(doc(db, "families", currentFamilyId), { updatedAt: Date.now(), data: state }, { merge: true });
         setSyncPill("Synced to Firestore");
-      } catch (err) {
-        console.warn("Firestore write skipped/failed:", err);
-        setSyncPill("Local Saved (Offline)");
+      } catch {
+        setSyncPill("Local Saved");
       }
     }
 
     function bindFamilyListener(famId) {
       if (unsubscribeSnapshot) unsubscribeSnapshot();
       document.getElementById("familyIdLabel").textContent = famId;
+      state = loadLocalState(famId);
+      render();
       setSyncPill("Connecting...");
       unsubscribeSnapshot = onSnapshot(doc(db, "families", famId), (snap) => {
         if (snap.exists() && snap.data()?.data) {
           const cloudData = snap.data().data;
-          const base = defaultState();
+          const base = emptyState();
           ["mother", "father", "wife", "head"].forEach(k => {
             base.core[k] = Object.assign(base.core[k], (cloudData.core && cloudData.core[k]) || {});
             if (!Array.isArray(base.core[k].ancestors)) base.core[k].ancestors = [];
           });
           base.members = Array.isArray(cloudData.members) ? cloudData.members : [];
+          base.linkedInvite = cloudData.linkedInvite || null;
           base.rootAnchor = cloudData.rootAnchor || "father";
           base.rootGrandfatherName = cloudData.rootGrandfatherName || "";
           base.lastInviteCode = cloudData.lastInviteCode || "";
@@ -582,22 +692,27 @@
           render();
           setSyncPill("Live Synced");
         } else {
-          setSyncPill("Cloud Ready");
+          setSyncPill("New Space Ready");
         }
       }, () => setSyncPill("Local Mode"));
     }
 
     window.syncNow = () => persistState(true);
-
     window.switchFamilySpace = () => {
-      const nextId = prompt("Enter Family ID to switch or join:", currentFamilyId);
+      const nextId = prompt("Enter Family ID to switch:", currentFamilyId);
       if (!nextId) return;
-      const clean = nextId.trim().toLowerCase().replace(/[^a-z0-9-_]/g, "-") || "myidentity-root";
-      currentFamilyId = clean;
-      localStorage.setItem(FAMILY_ID_KEY, currentFamilyId);
-      state = loadLocalState(currentFamilyId);
-      render();
+      currentFamilyId = nextId.trim();
+      if (activeSession) {
+        activeSession.familyId = currentFamilyId;
+        localStorage.setItem(SESSION_KEY, JSON.stringify(activeSession));
+      }
       bindFamilyListener(currentFamilyId);
+    };
+
+    window.printCleanAlbum = () => {
+      renderAlbum();
+      document.getElementById("albumModalBackdrop").classList.add("open");
+      setTimeout(() => window.print(), 120);
     };
 
     function esc(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
@@ -608,11 +723,12 @@
       ["mother", "father", "wife", "head"].forEach(k => {
         const p = state.core[k];
         const el = document.getElementById("card-" + k);
+        const displayName = p.name || "Tap to Add";
         const sub = [p.village, p.dob].filter(Boolean).join(" • ");
         const genNote = p.ancestors && p.ancestors.length ? `${p.ancestors.length} Gen Added` : "";
         const imgSrc = p.photo || (p.gender === "F" ? FEMALE_AVATAR : "");
-        const av = imgSrc ? `<img class="avatar" src="${imgSrc}" alt="${esc(p.name)}" />` : `<div class="avatar">${esc(initials(p.name))}</div>`;
-        el.innerHTML = `${av}<div class="person-name">${esc(p.name)}</div><span class="role-pill">${esc(p.role.toUpperCase())}</span>${sub ? `<div class="meta-mini">${esc(sub)}</div>` : ""}${genNote ? `<div class="meta-mini">${esc(genNote)}</div>` : ""}`;
+        const av = imgSrc ? `<img class="avatar" src="${imgSrc}" alt="${esc(displayName)}" />` : `<div class="avatar">${esc(initials(p.name || p.role))}</div>`;
+        el.innerHTML = `${av}<div class="person-name">${esc(displayName)}</div><span class="role-pill">${esc(p.role.toUpperCase())}</span>${sub ? `<div class="meta-mini">${esc(sub)}</div>` : ""}${genNote ? `<div class="meta-mini">${esc(genNote)}</div>` : ""}`;
       });
 
       const groups = [
@@ -643,14 +759,14 @@
       const m = state.core.mother, f = state.core.father, w = state.core.wife, h = state.core.head;
       const kids = state.members.filter(x => x.kind === "son" || x.kind === "daughter");
       document.getElementById("albumParentsRow").innerHTML = `
-        <div class="album-person"><div class="album-ring"><img src="${getAlbumImage(m, true)}" alt="" /></div><div class="album-plaque"><div class="album-plaque-role">Mother</div><div class="album-plaque-name">${esc(m.name)}</div></div></div>
+        <div class="album-person"><div class="album-ring"><img src="${getAlbumImage(m, true)}" alt="" /></div><div class="album-plaque"><div class="album-plaque-role">Mother</div><div class="album-plaque-name">${esc(m.name || "-")}</div></div></div>
         <div class="album-connector">⚭</div>
-        <div class="album-person"><div class="album-ring"><img src="${getAlbumImage(f, false)}" alt="" /></div><div class="album-plaque"><div class="album-plaque-role">Father</div><div class="album-plaque-name">${esc(f.name)}</div></div></div>
+        <div class="album-person"><div class="album-ring"><img src="${getAlbumImage(f, false)}" alt="" /></div><div class="album-plaque"><div class="album-plaque-role">Father</div><div class="album-plaque-name">${esc(f.name || "-")}</div></div></div>
       `;
       document.getElementById("albumCoupleRow").innerHTML = `
-        <div class="album-person"><div class="album-ring hero"><img src="${getAlbumImage(w, true)}" alt="" /></div><div class="album-plaque"><div class="album-plaque-role">Wife</div><div class="album-plaque-name">${esc(w.name)}</div></div></div>
+        <div class="album-person"><div class="album-ring hero"><img src="${getAlbumImage(w, true)}" alt="" /></div><div class="album-plaque"><div class="album-plaque-role">Wife</div><div class="album-plaque-name">${esc(w.name || "-")}</div></div></div>
         <div class="album-connector">♥</div>
-        <div class="album-person"><div class="album-ring hero"><img src="${getAlbumImage(h, false)}" alt="" /></div><div class="album-plaque"><div class="album-plaque-role">Head of Family</div><div class="album-plaque-name">${esc(h.name)}</div></div></div>
+        <div class="album-person"><div class="album-ring hero"><img src="${getAlbumImage(h, false)}" alt="" /></div><div class="album-plaque"><div class="album-plaque-role">Head of Family</div><div class="album-plaque-name">${esc(h.name || "-")}</div></div></div>
       `;
       const kidsBox = document.getElementById("albumChildrenRow");
       kidsBox.innerHTML = !kids.length
@@ -660,7 +776,7 @@
       const ctrl = document.getElementById("albumPrivacyControls");
       let html = ["mother", "father", "wife", "head"].map(key => {
         const p = state.core[key];
-        return `<div class="toggle-item"><span>${esc(p.name)} <small style="color:var(--muted);">(${esc(p.role)})</small></span><label><input type="checkbox" ${p.showAvatarOnly ? "checked" : ""} onchange="toggleCoreAlbumAvatar('${key}', this.checked)" /> Show Avatar Only</label></div>`;
+        return `<div class="toggle-item"><span>${esc(p.name || p.role)} <small style="color:var(--muted);">(${esc(p.role)})</small></span><label><input type="checkbox" ${p.showAvatarOnly ? "checked" : ""} onchange="toggleCoreAlbumAvatar('${key}', this.checked)" /> Show Avatar Only</label></div>`;
       }).join("");
       html += kids.map(k => `<div class="toggle-item"><span>${esc(k.name || "Unnamed")} <small style="color:var(--muted);">(${k.kind === "son" ? "Son" : "Daughter"})</small></span><label><input type="checkbox" ${k.showAvatarOnly ? "checked" : ""} onchange="toggleMemberAlbumAvatar('${k.id}', this.checked)" /> Show Avatar Only</label></div>`).join("");
       ctrl.innerHTML = html;
@@ -670,7 +786,7 @@
     window.toggleMemberAlbumAvatar = (id, val) => { const m = state.members.find(x => x.id === id); if (m) m.showAvatarOnly = val; persistState(true); renderAlbum(); };
     window.shareAlbumWhatsApp = () => {
       const kids = state.members.filter(x => x.kind === "son" || x.kind === "daughter").map(x => x.name).filter(Boolean).join(", ");
-      const msg = `MeriPehchan [MyIdentity] — Family Heritage Album\nParents: ${state.core.mother.name} & ${state.core.father.name}\nHead of Family & Wife: ${state.core.head.name} & ${state.core.wife.name}` + (kids ? `\nChildren: ${kids}` : "");
+      const msg = `MeriPehchan [MyIdentity] — Family Heritage Album\nParents: ${state.core.mother.name || "-"} & ${state.core.father.name || "-"}\nHead of Family & Wife: ${state.core.head.name || "-"} & ${state.core.wife.name || "-"}` + (kids ? `\nChildren: ${kids}` : "");
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
     };
 
@@ -709,17 +825,17 @@
             familyId: currentFamilyId, branch, relation: document.getElementById("inviteRelation").value,
             rootAnchor: state.rootAnchor, rootName: getActiveRootName(), createdAt: Date.now()
           });
-        } catch (e) { console.warn("Invite doc skipped:", e); }
+        } catch {}
       }
     };
     window.updateInviteUI = () => {
       const branch = document.getElementById("inviteTier").value;
       const rel = document.getElementById("inviteRelation").value;
       const branchLabel = branch === "P1" ? "Paternal Branch (Father's Side — Primary Lineage)" : "Maternal Branch (Mother's Side)";
-      const code = state.lastInviteCode || "MP-P1-F-ISMAIL-0001";
+      const code = state.lastInviteCode || "MP-P1-F-ROOT-0001";
       document.getElementById("generatedInviteCode").textContent = code;
       document.getElementById("inviteMessageText").value =
-        `Hello! ${state.core.head.name} has invited you to join MeriPehchan [MyIdentity].\n` +
+        `Hello! ${state.core.head.name || "A family member"} has invited you to join MeriPehchan [MyIdentity].\n` +
         `Family Root (${state.rootAnchor === "grandfather" ? "Grandfather" : "Father"}): ${getActiveRootName()}\n` +
         `Branch: ${branchLabel}\nRelationship: ${rel}\nInvite Code: ${code}`;
     };
@@ -733,12 +849,13 @@
         const snap = await getDoc(doc(db, "invites", code));
         if (!snap.exists()) return alert("Invite code not found in Firestore.");
         const info = snap.data();
-        currentFamilyId = info.familyId || "myidentity-root";
-        localStorage.setItem(FAMILY_ID_KEY, currentFamilyId);
+        state.linkedInvite = { code, ...info };
+        if (!state.core.father.name && info.rootName) state.core.father.name = info.rootName;
+        await persistState(true);
+        render();
         closeInviteModal();
-        bindFamilyListener(currentFamilyId);
-        alert(`Connected to ${info.rootName || currentFamilyId} (${info.branch || "Linked"})!`);
-      } catch (e) {
+        alert(`Linked to ${info.rootName || info.familyId} (${info.branch || "Connected"})!`);
+      } catch {
         alert("Unable to verify invite code right now.");
       }
     };
@@ -763,7 +880,7 @@
         const isF = m.kind === "daughter" || m.kind === "sister";
         const av = m.photo ? `<img class="avatar-sm" src="${m.photo}" alt="" />` : (isF ? `<img class="avatar-sm" src="${FEMALE_AVATAR}" alt="" />` : `<div class="avatar-sm">${esc(initials(m.name))}</div>`);
         const kidsCount = Array.isArray(m.kids) ? m.kids.length : 0;
-        const marriedTxt = m.married ? `Married (${m.spouse || "—"}${kidsCount ? `, ${kidsCount} kid${kidsCount > 1 ? "s" : ""}` : ""})` : "Unmarried";
+        const marriedTxt = m.married ? `Married (${m.spouse || "-"}${kidsCount ? `, ${kidsCount} kid${kidsCount > 1 ? "s" : ""}` : ""})` : "Unmarried";
         const meta = [m.dob, m.village, marriedTxt].filter(Boolean).join(" • ");
         return `<div class="member-row" onclick="openMemberModal('${m.kind}', '${m.id}')"><div class="member-left">${av}<div><div class="person-name">${esc(m.name || "Unnamed")}</div><div class="member-sub">${esc(meta)}</div></div></div><span class="tag-right">${labelCap} #${idx + 1}</span></div>`;
       }).join("");
@@ -784,7 +901,7 @@
       const showAnc = (key === "father" || key === "mother" || key === "wife");
       document.getElementById("ancestorsPanel").style.display = showAnc ? "block" : "none";
       if (showAnc) renderAncestors();
-      setPhotoPreview(tempPhoto, p.name, p.gender === "F");
+      setPhotoPreview(tempPhoto, p.name || p.role, p.gender === "F");
       document.getElementById("photoInput").value = "";
       document.getElementById("editModalBackdrop").classList.add("open");
     };
@@ -883,14 +1000,25 @@
       await persistState(true);
     };
     window.closeEditModal = () => { activeEdit = null; document.getElementById("editModalBackdrop").classList.remove("open"); };
-    window.resetAll = async () => { if (!confirm("Reset all family data?")) return; state = defaultState(); render(); await persistState(true); };
+    window.resetAll = async () => { if (!confirm("Reset all family data in this space?")) return; state = emptyState(state.linkedInvite); render(); await persistState(true); };
 
     ["albumModalBackdrop", "inviteModalBackdrop", "groupModalBackdrop", "editModalBackdrop"].forEach(id => {
       document.getElementById(id).addEventListener("click", () => document.getElementById(id).classList.remove("open"));
     });
 
-    render();
-    bindFamilyListener(currentFamilyId);
+    try {
+      const savedSession = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+      if (savedSession?.phoneKey && savedSession?.familyId) {
+        activeSession = savedSession;
+        currentFamilyId = savedSession.familyId;
+        showApp();
+        bindFamilyListener(currentFamilyId);
+      } else {
+        showAuth();
+      }
+    } catch {
+      showAuth();
+    }
   </script>
 </body>
 </html>
