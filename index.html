@@ -714,6 +714,17 @@
       document.getElementById("albumModalBackdrop").classList.add("open");
       setTimeout(() => window.print(), 120);
     };
+    function formatDobInput(value) {
+      const digits = String(value || "").replace(/\D/g, "").slice(0, 8);
+      if (digits.length <= 2) return digits;
+      if (digits.length <= 4) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+      return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+    }
+    window.formatDobInput = formatDobInput;
+    document.getElementById("mDob")?.addEventListener("input", (e) => {
+      e.target.value = formatDobInput(e.target.value);
+    });
+
 
     function esc(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
     function initials(name) { const p = (name || "?").trim().split(/\s+/); return ((p[0]?.[0] || "") + (p[1]?.[0] || "")).toUpperCase() || "?"; }
@@ -894,7 +905,7 @@
       tempAncestors = JSON.parse(JSON.stringify(p.ancestors || []));
       document.getElementById("editModalTitle").textContent = `Edit ${p.role}`;
       document.getElementById("mName").value = p.name || "";
-      document.getElementById("mDob").value = p.dob || "";
+      document.getElementById("mDob").value = formatDobInput(p.dob || "");
       document.getElementById("mVillage").value = p.village || "";
       document.getElementById("memberExtraFields").style.display = "none";
       document.getElementById("deleteBtn").style.display = "none";
@@ -921,7 +932,7 @@
       tempKids = m && Array.isArray(m.kids) ? JSON.parse(JSON.stringify(m.kids)) : [];
       document.getElementById("editModalTitle").textContent = (m ? "Edit " : "Add ") + kind.charAt(0).toUpperCase() + kind.slice(1);
       document.getElementById("mName").value = m ? (m.name || "") : "";
-      document.getElementById("mDob").value = m ? (m.dob || "") : "";
+      document.getElementById("mDob").value = formatDobInput(m ? (m.dob || "") : "");
       document.getElementById("mVillage").value = m ? (m.village || "") : "";
       document.getElementById("ancestorsPanel").style.display = "none";
       document.getElementById("memberExtraFields").style.display = "block";
@@ -971,7 +982,7 @@
     window.saveEditModal = async () => {
       if (!activeEdit) return;
       const name = document.getElementById("mName").value.trim();
-      const dob = document.getElementById("mDob").value.trim();
+     const dob = formatDobInput(document.getElementById("mDob").value.trim());
       const village = document.getElementById("mVillage").value.trim();
       if (activeEdit.mode === "core") {
         const p = state.core[activeEdit.key];
